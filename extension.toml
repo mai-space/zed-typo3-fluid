@@ -1,0 +1,19 @@
+id = "typo3-fluid"
+name = "TYPO3 Fluid"
+version = "0.0.1"
+schema_version = 1
+authors = ["Joel Mai <mai@mindshape.de>"]
+description = "TYPO3 Fluid: highlighting, snippets and a language server (completion, hover, diagnostics)."
+repository = "https://github.com/mai-space/zed-typo3-fluid"
+snippets = ["./snippets/fluid.json"]
+
+# Grammar: balatD/tree-sitter-fluid (extends tree-sitter-html with Fluid expressions).
+[grammars.fluid]
+repository = "https://github.com/balatD/tree-sitter-fluid"
+rev = "621b036e246634664d165e9f4fcd6d54df4f60e4"
+
+# Gebündelter dependency-freier Node-LSP (server/server.js): ViewHelper-Completion,
+# Hover-Docs und Live-Diagnostics. Gestartet über src/lib.rs.
+[language_servers.fluid-language-server]
+name = "Fluid Language Server"
+languages = ["Fluid"]
